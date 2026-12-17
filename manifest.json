@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Channel Watcher for YouTube",
+  "version": "1.0.0",
+  "description": "See matching uploads from your watched YouTube channels.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "channel-watcher@yt-fetcher.local",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://www.googleapis.com/*"],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Channel Watcher Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="settings-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">▶</div>
+      <div><p class="eyebrow">YOUTUBE EXTENSION</p><h1>Channel Watcher</h1><p class="subhead">Choose which channel uploads appear in YouTube.</p></div>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">CONNECTION</p><h2>YouTube Data API</h2></div><span class="local-label">Stored in this Firefox profile</span></div>
+      <label class="field-label" for="api-key">API key</label>
+      <div class="key-row"><input id="api-key" type="password" autocomplete="off" placeholder="Paste your YouTube Data API key"><button id="toggle-key" class="quiet-button" type="button">Show</button></div>
+      <p class="help">The key stays in extension storage and is used to request channel and video data from Google.</p>
+      <label class="field-label days-label" for="days-back">Default date window</label>
+      <div class="days-row"><span>Show uploads from the past</span><input id="days-back" type="number" min="1" max="365" value="7"><span>days</span></div>
+      <div class="section-actions"><span id="save-status" role="status">Changes save automatically.</span><button id="save-settings" class="primary-button" type="button">Save settings</button></div>
+      <div class="backup-actions">
+        <div><p class="field-label">Backup channel settings</p><p class="help">Export or import channels, tags, keywords, video filters, date window, and view choice. The API key is excluded.</p></div>
+        <div class="backup-buttons"><button id="export-settings" class="quiet-button" type="button">Export settings</button><button id="import-settings" class="quiet-button" type="button">Import settings</button><input id="import-file" type="file" accept="application/json,.json" hidden></div>
+        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel channels-panel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SOURCES</p><h2>Channels</h2><p class="help">Add a channel URL, @handle, or channel ID. Set include and exclude words and tags per channel.</p></div><span id="channel-count" class="count-badge">0</span></div>
+      <form id="add-channel-form" class="add-channel-row">
+        <input id="channel-input" type="text" autocomplete="off" placeholder="youtube.com/@channel or @handle" aria-label="Channel URL, handle, or ID">
+        <button id="add-channel" class="primary-button" type="submit">Add channel</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div id="channel-list" class="channel-list"></div>
+      <div id="empty-state" class="empty-state">No channels yet. Add the channels you want to follow.</div>
+    </section>
+
+    <footer>Channel settings are stored locally in this Firefox profile. They do not sync through the macOS app.</footer>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
