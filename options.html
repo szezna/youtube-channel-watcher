@@ -37,6 +37,11 @@
       <p id="form-error" class="form-error" role="alert" hidden></p>
       <div id="channel-list" class="channel-list"></div>
       <div id="empty-state" class="empty-state">No channels yet. Add the channels you want to follow.</div>
+      <form class="add-channel-row add-channel-bottom">
+        <input type="text" autocomplete="off" placeholder="youtube.com/@channel or @handle" aria-label="Channel URL, handle, or ID">
+        <button class="primary-button" type="submit">Add channel</button>
+      </form>
+      <p class="form-error" id="bottom-form-error" role="alert" hidden></p>
     </section>
 
     <footer>Channel settings are stored locally in this Firefox profile. They do not sync through the macOS app.</footer>

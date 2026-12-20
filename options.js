@@ -565,12 +565,13 @@ importFile.addEventListener("change", async () => {
   }
 });
 
-document.getElementById("add-channel-form").addEventListener("submit", async (event) => {
+document.querySelectorAll(".add-channel-row").forEach((form) => form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const input = document.getElementById("channel-input");
-  const addButton = document.getElementById("add-channel");
+  const input = form.querySelector("input");
+  const addButton = form.querySelector("button");
+  const formError = form.id === "add-channel-form" ? errorNode : document.getElementById("bottom-form-error");
   const value = input.value.trim();
-  errorNode.hidden = true;
+  formError.hidden = true;
   if (!value) return;
 
   addButton.disabled = true;
@@ -584,13 +585,13 @@ document.getElementById("add-channel-form").addEventListener("submit", async (ev
     renderChannels();
     await saveSettings();
   } catch (error) {
-    errorNode.textContent = error?.message || "Could not add that channel.";
-    errorNode.hidden = false;
+    formError.textContent = error?.message || "Could not add that channel.";
+    formError.hidden = false;
   } finally {
     addButton.disabled = false;
     addButton.textContent = "Add channel";
   }
-});
+}));
 
 loadSettings().catch((error) => {
   errorNode.textContent = error?.message || "Could not load extension settings.";

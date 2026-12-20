@@ -90,3 +90,5 @@ input::placeholder, textarea::placeholder { color: #727a82; }
 .empty-state { padding: 34px 15px; border: 1px dashed #ffffff20; border-radius: 14px; color: #98a1a8; font-size: 12px; text-align: center; }
 footer { padding: 4px 5px; color: #767f86; font-size: 11px; }
 @media (max-width: 620px) { .settings-shell { width: min(100% - 24px, 940px); padding-top: 26px; } .panel { padding: 18px; } .keyword-rule, .channel-exclusions { grid-template-columns: 1fr; } .keyword-rule-controls { padding: 0; } .remove-keyword-search { justify-self: start; } .excluded-fields { padding: 0; } .channel-tag-entry { max-width: none; } .local-label { display: none; } .backup-actions { grid-template-columns: 1fr; } .backup-buttons { grid-column: 1; } }
+
+.add-channel-bottom { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid #ffffff20; }
